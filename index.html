@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>[Company] Developer &mdash; API Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap" rel="stylesheet">
+<style>
+
+/*
+  Design System Version: 1.0
+  Component Tokens Used: --ds-surface-bg, --ds-surface-container, --ds-surface-model,
+    --ds-surface-tertiary, --ds-surface-secondary, --ds-surface-hover, --ds-surface-selected,
+    --ds-surface-primary, --ds-text-primary, --ds-text-secondary, --ds-text-tertiary,
+    --ds-text-contrast, --ds-text-hover, --ds-text-highlight, --ds-text-disabled,
+    --ds-border-tertiary, --ds-border-transparent, --ds-border-secondary, --ds-border-primary,
+    --ds-brand-navy, --ds-brand-orange, --ds-brand-green, --ds-brand-red, --ds-brand-yellow,
+    --ds-brand-blue, --ds-theme-text-secondary, --ds-theme-bg-secondary,
+    --ds-fill-blue-lightest, --ds-fill-green-xxx-lighter, --ds-fill-yellow-xxx-lighter,
+    --ds-fill-red-lightest, --ds-radius-4, --ds-radius-6, --ds-radius-8, --ds-radius-12,
+    --ds-radius-pill, --ds-shadow-sm, --ds-shadow-md,
+    --ds-sp-3, --ds-sp-4, --ds-sp-5, --ds-sp-6, --ds-sp-7, --ds-sp-8, --ds-sp-9, --ds-sp-10
+*/
+
+:root {
+  /* Text */
+  --ds-text-primary:     #191c25;
+  --ds-text-secondary:   #4a618f;
+  --ds-text-tertiary:    #888888;
+  --ds-text-contrast:    #ffffff;
+  --ds-text-disabled:    rgba(17,17,17,0.3);
+  --ds-text-hover:       #ff5d00;
+  --ds-text-selected:    #ffffff;
+  --ds-text-highlight:   #0c2b67;
+
+  /* Surface */
+  --ds-surface-container: #ffffff;
+  --ds-surface-bg:        #fafafa;
+  --ds-surface-primary:   #5b74a7;
+  --ds-surface-secondary: #d2dff2;
+  --ds-surface-tertiary:  #f6f8fe;
+  --ds-surface-highlight: #ff5d00;
+  --ds-surface-hover:     rgba(17,17,17,0.06);
+  --ds-surface-selected:  rgba(255,72,26,0.09);
+  --ds-surface-disabled:  #e8eff9;
+  --ds-surface-contrast:  #111315;
+  --ds-surface-model:     #f0f2f5;
+
+  /* Border */
+  --ds-border-primary:     #ff5d00;
+  --ds-border-secondary:   #78a3e5;
+  --ds-border-tertiary:    #cccccc;
+  --ds-border-transparent: rgba(17,17,17,0.09);
+  --ds-border-disabled:    #d2dff2;
+  --ds-border-hover:       #ff5d00;
+  --ds-border-selected:    #ffffff;
+
+  /* Brand */
+  --ds-brand-navy:   #001b50;
+  --ds-brand-blue:   #1f3c73;
+  --ds-brand-orange: #ff5d00;
+  --ds-brand-green:  #59a02e;
+  --ds-brand-red:    #c70f0f;
+  --ds-brand-yellow: #f3ac3d;
+  --ds-theme-text-primary:   #001b50;
+  --ds-theme-text-secondary: #5b74a7;
+  --ds-theme-bg-primary:     #001b50;
+  --ds-theme-bg-secondary:   #d2dff2;
+
+  /* Status */
+  --ds-status-normal: #99CC00;
+  --ds-status-minor:  #FFCC00;
+  --ds-status-major:  #FF9900;
+  --ds-status-high:   #FF0000;
+  --ds-status-failed: #CC0000;
+
+  /* Fill */
+  --ds-fill-blue-lightest:      #f6f8fe;
+  --ds-fill-green-xxx-lighter:  #e3efdc;
+  --ds-fill-yellow-xxx-lighter: #ffe9be;
+  --ds-fill-red-lightest:       #fff0f0;
+  --ds-fill-green-x-darker:     #478234;
+  --ds-fill-orange-x-darker:    #c24903;
+  --ds-fill-red-x-darker:       #ab0a0c;
+
+  /* Spacing */
+  --ds-sp-1: 2px;  --ds-sp-2: 4px;  --ds-sp-3: 8px;
+  --ds-sp-4: 12px; --ds-sp-5: 16px; --ds-sp-6: 20px;
+  --ds-sp-7: 24px; --ds-sp-8: 32px; --ds-sp-9: 40px;
+  --ds-sp-10: 48px; --ds-sp-12: 64px;
+
+  /* Radius */
+  --ds-radius-4:   4px;
+  --ds-radius-6:   6px;
+  --ds-radius-8:   8px;
+  --ds-radius-12:  12px;
+  --ds-radius-22:  22px;
+  --ds-radius-pill:88px;
+
+  /* Shadow */
+  --ds-shadow-sm: 0px 1px 6px 2px rgba(0,0,0,0.12);
+  --ds-shadow-md: 0px 4px 12px 0px rgba(0,0,0,0.16);
+
+  /* Dark surface (hero/nav only — not a design system token, used for dark sections) */
+  --dark-bg:     rgba(0,14,46,0.97);
+  --dark-border: rgba(255,255,255,0.10);
+  --dark-text:   rgba(255,255,255,0.60);
+}
+
+/* ── Reset ──────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Nunito Sans', sans-serif;
+  background: var(--ds-surface-bg);
+  color: var(--ds-text-primary);
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--ds-surface-model); }
+::-webkit-scrollbar-thumb { background: var(--ds-border-secondary); border-radius: var(--ds-radius-4); }
+
+/* ── Topbar — dark navy (brand) ─────────────────────── */
+.topbar {
+  position: sticky; top: 0; z-index: 200;
+  background: var(--ds-brand-navy);
+  border-bottom: 1px solid var(--dark-border);
+  height: 58px;
+  display: flex; align-items: center;
+  padding: 0 var(--ds-sp-9); gap: var(--ds-sp-7);
+}
+.topbar-logo {
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 15px; font-weight: 800;
+  letter-spacing: 2.5px; color: var(--ds-text-contrast);
+  white-space: nowrap; flex-shrink: 0;
+}
+.topbar-logo span { font-weight: 400; }
+.topbar-divider { width: 1px; height: 20px; background: var(--dark-border); flex-shrink: 0; }
+.topbar-product {
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 11px; font-weight: 600; letter-spacing: 1.5px;
+  color: var(--ds-brand-orange); text-transform: uppercase;
+}
+.topbar-nav { display: flex; align-items: center; gap: var(--ds-sp-6); margin-left: auto; }
+.topbar-nav a {
+  font-size: 13px; font-weight: 500;
+  color: rgba(255,255,255,0.65);
+  transition: color 0.15s;
+}
+.topbar-nav a:hover, .topbar-nav a.active { color: var(--ds-text-contrast); }
+.topbar-search {
+  display: flex; align-items: center; gap: var(--ds-sp-3);
+  background: rgba(255,255,255,0.07);
+  border: 1px solid var(--dark-border);
+  border-radius: var(--ds-radius-6);
+  padding: 7px 14px;
+  font-size: 13px; color: rgba(255,255,255,0.40);
+  cursor: pointer; transition: border-color 0.15s;
+  font-family: 'Nunito Sans', sans-serif;
+}
+.topbar-search:hover { border-color: rgba(255,255,255,0.25); }
+.topbar-kbd {
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 10px;
+  background: rgba(255,255,255,0.08);
+  padding: 2px 6px; border-radius: var(--ds-radius-4);
+  color: rgba(255,255,255,0.30);
+}
+/* Buttons: always pill-shaped per design system 9.2 rule 5 */
+.ds-btn {
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 13px; font-weight: 600;
+  border-radius: var(--ds-radius-pill);
+  padding: 5.5px 20px;
+  cursor: pointer; border: none;
+  transition: all 0.15s; white-space: nowrap;
+}
+.ds-btn-primary {
+  background: var(--ds-surface-primary);
+  color: var(--ds-text-contrast);
+}
+.ds-btn-primary:hover { background: var(--ds-brand-orange); }
+.ds-btn-orange {
+  background: var(--ds-brand-orange);
+  color: var(--ds-text-contrast);
+  box-shadow: 0 3px 12px rgba(255,93,0,0.25);
+}
+.ds-btn-orange:hover { background: var(--ds-fill-orange-x-darker); }
+.ds-btn-secondary {
+  background: var(--ds-surface-container);
+  color: var(--ds-text-secondary);
+  border: 1px solid var(--ds-border-secondary);
+}
+.ds-btn-secondary:hover {
+  border-color: var(--ds-border-hover);
+  color: var(--ds-text-hover);
+}
+.ds-btn-ghost {
+  background: transparent;
+  color: var(--ds-text-contrast);
+  border: 1px solid rgba(255,255,255,0.25);
+}
+.ds-btn-ghost:hover { border-color: rgba(255,255,255,0.55); }
+
+/* ── Hero — dark navy ───────────────────────────────── */
+.hero {
+  background: var(--ds-brand-navy);
+  position: relative; overflow: hidden;
+  padding: var(--ds-sp-12) var(--ds-sp-9) 72px;
+}
+.hero-glow {
+  position: absolute; top: -80px; right: -60px;
+  width: 500px; height: 500px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,93,0,0.06) 0%, transparent 65%);
+  pointer-events: none;
+}
+.hero-grid {
+  position: absolute; inset: 0; opacity: 0.025;
+  background-image: linear-gradient(rgba(255,255,255,1) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(255,255,255,1) 1px, transparent 1px);
+  background-size: 48px 48px; pointer-events: none;
+}
+.hero-inner {
+  position: relative; max-width: 1140px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: var(--ds-sp-12); align-items: center;
+}
+.hero-eyebrow {
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 11px; font-weight: 600; letter-spacing: 2px;
+  color: var(--ds-brand-orange); text-transform: uppercase;
+  margin-bottom: var(--ds-sp-5);
+  display: flex; align-items: center; gap: var(--ds-sp-3);
+}
+.hero-eyebrow::before { content: ''; width: 20px; height: 2px; background: var(--ds-brand-orange); }
+.hero h1 {
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 800; line-height: 1.1;
+  letter-spacing: -0.02em; color: var(--ds-text-contrast);
+  margin-bottom: var(--ds-sp-5);
+}
+.hero h1 em {
+  font-style: normal; color: var(--ds-brand-orange);
+}
+.hero-desc {
+  font-size: 15px; color: var(--dark-text);
+  line-height: 1.7; max-width: 440px; margin-bottom: var(--ds-sp-7);
+}
+.hero-actions { display: flex; gap: var(--ds-sp-4); flex-wrap: wrap; }
+.hero-stats {
+  display: flex; gap: var(--ds-sp-7); margin-top: var(--ds-sp-8);
+  padding-top: var(--ds-sp-7);
+  border-top: 1px solid var(--dark-border);
+}
+.hero-stat-num {
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 24px; font-weight: 800; color: var(--ds-text-contrast);
+}
+.hero-stat-label { font-size: 12px; color: var(--dark-text); margin-top: 2px; }
+
+/* Code panel */
+.ds-code-panel {
+  background: rgba(0,0,0,0.5);
+  border: 1px solid var(--dark-border);
+  border-radius: var(--ds-radius-8); overflow: hidden;
+  box-shadow: var(--ds-shadow-md);
+}
+.ds-code-bar {
+  background: rgba(255,255,255,0.05);
+  border-bottom: 1px solid var(--dark-border);
+  padding: var(--ds-sp-4) var(--ds-sp-5);
+  display: flex; align-items: center; gap: 7px;
+}
+.code-dot { width: 10px; height: 10px; border-radius: 50%; }
+.ds-code-title { font-family: 'Nunito Sans', sans-serif; font-size: 12px; color: rgba(255,255,255,0.3); margin-left: var(--ds-sp-3); }
+.ds-code-body { padding: var(--ds-sp-6) var(--ds-sp-6); font-family: 'Nunito Sans', sans-serif; font-size: 12.5px; line-height: 1.9; }
+.c-comment { color: rgba(255,255,255,0.28); }
+.c-kw  { color: #FF9A56; }
+.c-str { color: #8AEBBD; }
+.c-fn  { color: #79BBFF; }
+.c-num { color: var(--ds-brand-orange); }
+.c-dim { color: rgba(255,255,255,0.45); }
+
+/* ── Stats bar — light ──────────────────────────────── */
+.stats-bar {
+  background: var(--ds-surface-container);
+  border-bottom: 1px solid var(--ds-border-transparent);
+  padding: var(--ds-sp-6) var(--ds-sp-9);
+  box-shadow: var(--ds-shadow-sm);
+}
+.stats-bar-inner { max-width: 1140px; margin: 0 auto; display: flex; }
+.stat-item {
+  flex: 1; text-align: center; padding: 0 var(--ds-sp-5);
+  border-right: 1px solid var(--ds-border-transparent);
+}
+.stat-item:last-child { border-right: none; }
+.stat-num {
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 20px; font-weight: 800; color: var(--ds-brand-orange);
+}
+.stat-label { font-size: 12px; color: var(--ds-text-tertiary); margin-top: 2px; }
+
+/* ── Main — light ───────────────────────────────────── */
+.main { max-width: 1140px; margin: 0 auto; padding: var(--ds-sp-12) var(--ds-sp-9); }
+.section-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: var(--ds-sp-7); }
+.section-eyebrow {
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 11px; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--ds-brand-orange);
+  margin-bottom: var(--ds-sp-2);
+}
+/* Card/modal title: 14-16px bold UPPERCASE per typography hierarchy */
+.section-title {
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 16px; font-weight: 700;
+  letter-spacing: 0; color: var(--ds-text-highlight);
+  text-transform: uppercase;
+}
+.section-link {
+  font-size: 13px; font-weight: 600; color: var(--ds-brand-orange);
+  transition: opacity 0.15s; white-space: nowrap;
+}
+.section-link:hover { opacity: 0.7; }
+.section-divider { height: 1px; background: var(--ds-border-transparent); max-width: 1140px; margin: var(--ds-sp-12) auto; }
+
+/* ── Dashboard Card (design system 9.2 spec) ────────────────── */
+/* Background: --ds-surface-container, Border: --ds-border-tertiary, Radius: --ds-radius-6 */
+/* Header: --ds-surface-model bg, --ds-border-transparent bottom, title 14px bold --ds-text-highlight UPPERCASE */
+.ds-card {
+  background: var(--ds-surface-container);
+  border: 1px solid var(--ds-border-tertiary);
+  border-radius: var(--ds-radius-6);
+  overflow: hidden;
+  transition: box-shadow 0.2s, border-color 0.2s;
+  box-shadow: var(--ds-shadow-sm);
+  position: relative;
+}
+.ds-card:hover {
+  box-shadow: var(--ds-shadow-md);
+  border-color: var(--ds-border-secondary);
+}
+.ds-card-header {
+  background: var(--ds-surface-model);
+  border-bottom: 1px solid var(--ds-border-transparent);
+  padding: var(--ds-sp-4) var(--ds-sp-5);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.ds-card-title {
+  font-size: 14px; font-weight: 700;
+  color: var(--ds-text-highlight); text-transform: uppercase;
+}
+.ds-card-body { padding: var(--ds-sp-5); }
+
+/* API catalog specific */
+.api-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: var(--ds-sp-5); }
+.api-card-icon {
+  width: 38px; height: 38px; border-radius: var(--ds-radius-6);
+  background: var(--ds-surface-tertiary);
+  border: 1px solid var(--ds-border-secondary);
+  display: flex; align-items: center; justify-content: center; font-size: 18px;
+}
+.api-card-desc { font-size: 13px; color: var(--ds-text-secondary); line-height: 1.5; margin-bottom: var(--ds-sp-5); }
+.api-card-meta { display: flex; gap: var(--ds-sp-4); flex-wrap: wrap; }
+.api-meta-item { font-family: 'Nunito Sans', sans-serif; font-size: 11px; font-weight: 600; color: var(--ds-text-tertiary); display: flex; align-items: center; gap: 4px; }
+.dot { width: 5px; height: 5px; border-radius: 50%; }
+.dot-green { background: var(--ds-brand-green); }
+.dot-yellow { background: var(--ds-brand-yellow); }
+.dot-orange { background: var(--ds-brand-orange); }
+
+/* Chip/badge per design system 9.2: height 22px, radius-4, padding 2px 7px */
+.ds-chip {
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 10px; font-weight: 700;
+  height: 22px; border-radius: var(--ds-radius-4);
+  padding: 2px 7px; display: inline-flex; align-items: center;
+  text-transform: uppercase; letter-spacing: 0.5px;
+}
+.ds-chip-default  { background: var(--ds-surface-tertiary); border: 1px solid var(--ds-border-secondary); color: var(--ds-text-secondary); }
+.ds-chip-success  { background: var(--ds-fill-green-xxx-lighter); border: 1px solid var(--ds-brand-green); color: var(--ds-brand-green); }
+.ds-chip-warning  { background: var(--ds-fill-yellow-xxx-lighter); border: 1px solid var(--ds-brand-yellow); color: var(--ds-brand-yellow); }
+.ds-chip-error    { background: var(--ds-fill-red-lightest); border: 1px solid var(--ds-brand-red); color: var(--ds-brand-red); }
+.ds-chip-orange   { background: var(--ds-surface-selected); border: 1px solid var(--ds-brand-orange); color: var(--ds-brand-orange); }
+
+/* Filter chips */
+.catalog-filters { display: flex; gap: var(--ds-sp-3); flex-wrap: wrap; margin-bottom: var(--ds-sp-6); }
+.ds-filter-chip {
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 12px; font-weight: 600;
+  padding: 5px 14px; border-radius: var(--ds-radius-pill);
+  border: 1px solid var(--ds-border-tertiary);
+  background: var(--ds-surface-container);
+  color: var(--ds-text-secondary); cursor: pointer; transition: all 0.15s;
+}
+.ds-filter-chip:hover { border-color: var(--ds-border-hover); color: var(--ds-text-hover); }
+.ds-filter-chip.active { border-color: var(--ds-border-primary); color: var(--ds-text-hover); background: var(--ds-surface-selected); }
+
+/* ── Getting Started ────────────────────────────────── */
+.gs-wrap {
+  background: var(--ds-surface-container);
+  border: 1px solid var(--ds-border-tertiary);
+  border-radius: var(--ds-radius-8);
+  overflow: hidden;
+  box-shadow: var(--ds-shadow-sm);
+}
+/* Tab bar per design system 9.2: container --ds-surface-container, --ds-border-primary bottom */
+.gs-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--ds-border-primary);
+  background: var(--ds-surface-container);
+  padding: 0 var(--ds-sp-5);
+}
+.gs-tab {
+  font-size: 14px; font-weight: 400;
+  padding: 10px var(--ds-sp-5); height: 40px;
+  color: var(--ds-theme-text-secondary); cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.15s; position: relative; top: 1px;
+}
+.gs-tab.active {
+  font-weight: 700; color: var(--ds-text-hover);
+  border-bottom-color: var(--ds-border-primary);
+}
+.gs-body { display: flex; min-height: 300px; }
+.gs-steps { flex: 1; padding: var(--ds-sp-8) var(--ds-sp-8); border-right: 1px solid var(--ds-border-transparent); }
+.gs-step { display: flex; gap: var(--ds-sp-5); margin-bottom: var(--ds-sp-6); }
+.gs-step:last-child { margin-bottom: 0; }
+/* Wizard step: done = --ds-brand-green, active = --ds-surface-primary */
+.gs-step-num {
+  width: 28px; height: 28px; border-radius: var(--ds-radius-8);
+  background: var(--ds-surface-primary); color: var(--ds-text-contrast);
+  font-size: 13px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; margin-top: 1px;
+}
+.gs-step-num.done { background: var(--ds-brand-green); }
+.gs-step-title { font-size: 14px; font-weight: 700; color: var(--ds-text-primary); margin-bottom: 3px; }
+.gs-step-desc { font-size: 13px; color: var(--ds-text-secondary); line-height: 1.5; }
+.gs-step-link { display: inline-block; margin-top: 5px; font-size: 12px; font-weight: 600; color: var(--ds-brand-orange); }
+.gs-code-panel { width: 340px; flex-shrink: 0; background: var(--ds-brand-navy); padding: var(--ds-sp-7); }
+.gs-code-label {
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 10px; font-weight: 700; letter-spacing: 1.5px;
+  color: rgba(255,255,255,0.3); text-transform: uppercase; margin-bottom: var(--ds-sp-4);
+}
+.ds-code-block {
+  background: rgba(0,0,0,0.4);
+  border: 1px solid var(--dark-border);
+  border-radius: var(--ds-radius-6); padding: var(--ds-sp-5);
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 12px; line-height: 1.8; overflow-x: auto; color: #E2E8F0;
+}
+
+/* ── Reference panel ────────────────────────────────── */
+.ref-wrap {
+  background: var(--ds-surface-container);
+  border: 1px solid var(--ds-border-tertiary);
+  border-radius: var(--ds-radius-8); overflow: hidden;
+  display: flex; min-height: 520px;
+  box-shadow: var(--ds-shadow-sm);
+}
+.ref-sidebar {
+  width: 220px; flex-shrink: 0;
+  border-right: 1px solid var(--ds-border-transparent);
+  background: var(--ds-surface-model); overflow-y: auto;
+}
+.ref-sidebar-header { padding: var(--ds-sp-4); border-bottom: 1px solid var(--ds-border-transparent); }
+.ds-search-input {
+  background: var(--ds-surface-container);
+  border: 1px solid var(--ds-border-tertiary);
+  border-radius: var(--ds-radius-6); padding: 7px 12px;
+  font-size: 12px; color: var(--ds-text-tertiary);
+  width: 100%; display: flex; align-items: center; gap: var(--ds-sp-2);
+  font-family: 'Nunito Sans', sans-serif;
+}
+.ref-group { padding: 4px 0; }
+.ref-group-title {
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--ds-text-tertiary); padding: var(--ds-sp-3) var(--ds-sp-5) 4px;
+}
+.ref-item {
+  display: flex; align-items: center; gap: var(--ds-sp-3);
+  padding: 7px var(--ds-sp-5); cursor: pointer; transition: background 0.1s; font-size: 12px;
+}
+.ref-item:hover { background: var(--ds-surface-hover); }
+.ref-item.active { background: var(--ds-surface-selected); }
+.ref-method {
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 9.5px; font-weight: 700;
+  padding: 2px 5px; border-radius: var(--ds-radius-4);
+  text-transform: uppercase; min-width: 36px; text-align: center; flex-shrink: 0;
+}
+.m-get  { background: var(--ds-fill-green-xxx-lighter); color: var(--ds-brand-green); }
+.m-post { background: var(--ds-surface-selected); color: var(--ds-brand-orange); }
+.m-put  { background: var(--ds-fill-yellow-xxx-lighter); color: var(--ds-brand-yellow); }
+.m-del  { background: var(--ds-fill-red-lightest); color: var(--ds-brand-red); }
+.ref-label { color: var(--ds-text-secondary); font-size: 12px; }
+.ref-main { flex: 1; padding: var(--ds-sp-8); overflow-y: auto; }
+.ref-ep-header { display: flex; align-items: center; gap: var(--ds-sp-4); margin-bottom: var(--ds-sp-5); }
+.ref-ep-path { font-family: 'Nunito Sans', sans-serif; font-size: 14px; color: var(--ds-text-primary); font-weight: 600; }
+.ref-ep-path em { font-style: normal; color: var(--ds-brand-orange); }
+.ref-desc { font-size: 14px; color: var(--ds-text-secondary); line-height: 1.6; margin-bottom: var(--ds-sp-6); }
+.ref-label-sm {
+  font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px;
+  color: var(--ds-text-tertiary); margin-bottom: var(--ds-sp-3);
+}
+/* Data table per design system 9.2: header --ds-surface-model, --ds-border-primary bottom */
+.ds-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: var(--ds-sp-6); }
+.ds-table th {
+  font-family: 'Nunito Sans', sans-serif; font-size: 11px; font-weight: 700;
+  letter-spacing: 0.07em; text-transform: uppercase;
+  color: var(--ds-text-secondary); text-align: left;
+  padding: var(--ds-sp-3) var(--ds-sp-4);
+  background: var(--ds-surface-model);
+  border-bottom: 1px solid var(--ds-border-primary);
+}
+.ds-table td {
+  padding: 10px var(--ds-sp-4);
+  border-bottom: 1px solid var(--ds-border-transparent);
+  vertical-align: top; color: var(--ds-text-primary);
+}
+.p-name { font-family: 'Nunito Sans', sans-serif; font-weight: 600; font-size: 12.5px; color: var(--ds-text-primary); }
+.p-type { font-family: 'Nunito Sans', sans-serif; font-size: 12px; color: var(--ds-surface-primary); }
+.p-req  { font-size: 11px; color: var(--ds-brand-orange); font-weight: 700; }
+.p-opt  { font-size: 11px; color: var(--ds-text-disabled); }
+.p-desc { font-size: 13px; color: var(--ds-text-secondary); }
+.p-desc code {
+  font-family: 'Nunito Sans', sans-serif; font-size: 11.5px;
+  background: var(--ds-surface-tertiary); padding: 1px 5px;
+  border-radius: var(--ds-radius-4); color: var(--ds-theme-text-secondary);
+}
+/* Tab bar */
+.snippet-tabs {
+  display: flex; border-bottom: 1px solid var(--ds-border-primary);
+  background: var(--ds-surface-container); padding: 0 4px;
+}
+.snippet-tab {
+  font-family: 'Nunito Sans', sans-serif; font-size: 12px; font-weight: 400;
+  padding: 8px 14px; color: var(--ds-text-secondary); cursor: pointer;
+  border-bottom: 2px solid transparent; transition: all 0.15s; height: 40px;
+}
+.snippet-tab.active { font-weight: 700; color: var(--ds-text-hover); border-bottom-color: var(--ds-border-primary); }
+.snippet-code {
+  background: var(--ds-brand-navy);
+  border-radius: 0 0 var(--ds-radius-6) var(--ds-radius-6);
+  padding: var(--ds-sp-5);
+  font-family: 'Nunito Sans', sans-serif; font-size: 12px; line-height: 1.8;
+  overflow-x: auto; color: #E2E8F0;
+}
+
+/* ── Changelog — light ──────────────────────────────── */
+.cl-list { display: flex; flex-direction: column; gap: var(--ds-sp-4); }
+.cl-entry {
+  background: var(--ds-surface-container);
+  border: 1px solid var(--ds-border-tertiary);
+  border-radius: var(--ds-radius-6); padding: var(--ds-sp-5) var(--ds-sp-6);
+  display: flex; gap: var(--ds-sp-6); align-items: flex-start;
+  box-shadow: var(--ds-shadow-sm); transition: box-shadow 0.15s;
+}
+.cl-entry:hover { box-shadow: var(--ds-shadow-md); }
+/* Breaking: error fill + red left border */
+.cl-entry.breaking {
+  border-left: 3px solid var(--ds-brand-red);
+  background: var(--ds-fill-red-lightest);
+}
+.cl-meta { flex-shrink: 0; min-width: 120px; }
+.cl-date { font-family: 'Nunito Sans', sans-serif; font-size: 11.5px; font-weight: 600; color: var(--ds-text-tertiary); margin-bottom: 5px; }
+.cl-product {
+  font-family: 'Nunito Sans', sans-serif; font-size: 10px; font-weight: 700;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--ds-brand-orange); margin-bottom: var(--ds-sp-2);
+}
+.cl-title { font-size: 14px; font-weight: 700; color: var(--ds-text-primary); margin-bottom: 5px; }
+.cl-desc { font-size: 13px; color: var(--ds-text-secondary); line-height: 1.55; }
+.cl-desc code {
+  font-family: 'Nunito Sans', sans-serif; font-size: 11.5px;
+  background: var(--ds-surface-model); padding: 1px 5px;
+  border-radius: var(--ds-radius-4); color: var(--ds-theme-text-secondary);
+}
+
+/* Status info banner pairings (design system 9.2 Section 14) */
+.ds-banner-info    { background: var(--ds-fill-blue-lightest); border: 1px solid var(--ds-border-secondary); border-radius: var(--ds-radius-6); padding: var(--ds-sp-4) var(--ds-sp-5); }
+.ds-banner-warning { background: var(--ds-fill-yellow-xxx-lighter); border: 1px solid var(--ds-brand-yellow); border-radius: var(--ds-radius-6); padding: var(--ds-sp-4) var(--ds-sp-5); }
+.ds-banner-success { background: var(--ds-fill-green-xxx-lighter); border: 1px solid var(--ds-brand-green); border-radius: var(--ds-radius-6); padding: var(--ds-sp-4) var(--ds-sp-5); }
+
+/* ── Footer — dark navy ─────────────────────────────── */
+.footer { background: var(--ds-brand-navy); color: var(--dark-text); padding: var(--ds-sp-12) var(--ds-sp-9) var(--ds-sp-8); margin-top: var(--ds-sp-12); }
+.footer-inner { max-width: 1140px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: var(--ds-sp-12); margin-bottom: var(--ds-sp-8); }
+.footer-logo { font-family: 'Nunito Sans', sans-serif; font-size: 15px; font-weight: 800; letter-spacing: 2.5px; color: var(--ds-text-contrast); margin-bottom: var(--ds-sp-4); }
+.footer-logo span { font-weight: 400; }
+.footer-desc { font-size: 13px; line-height: 1.6; max-width: 220px; margin-bottom: var(--ds-sp-5); }
+.footer-status { display: flex; align-items: center; gap: var(--ds-sp-3); font-family: 'Nunito Sans', sans-serif; font-size: 11px; color: var(--ds-brand-green); }
+.status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ds-brand-green); animation: pulse 2s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+.footer-col-title { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: var(--ds-sp-4); }
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: var(--ds-sp-3); }
+.footer-col ul li a { font-size: 13px; color: var(--dark-text); transition: color 0.15s; }
+.footer-col ul li a:hover { color: var(--ds-text-contrast); }
+.footer-bottom { max-width: 1140px; margin: 0 auto; padding-top: var(--ds-sp-6); border-top: 1px solid var(--dark-border); display: flex; justify-content: space-between; align-items: center; }
+.footer-copy { font-size: 12px; color: var(--dark-text); }
+.footer-links { display: flex; gap: var(--ds-sp-6); }
+.footer-links a { font-size: 12px; color: var(--dark-text); transition: color 0.15s; }
+.footer-links a:hover { color: var(--ds-text-contrast); }
+
+/* ── Animations ─────────────────────────────────────── */
+@keyframes fadeInUp { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+.anim { animation: fadeInUp 0.45s ease both; }
+.d1 { animation-delay: 0.05s; }
+.d2 { animation-delay: 0.12s; }
+.d3 { animation-delay: 0.20s; }
+
+
+</style>
+</head>
+<body><nav class="topbar">
+  <div class="topbar-logo">PLACE<span>HOLDER</span></div>
+  <div class="topbar-divider"></div>
+  <div class="topbar-product">Developer Hub</div>
+  <nav class="topbar-nav">
+    <a href="#catalog" class="active">APIs</a>
+    <a href="#start">Quick Start</a>
+    <a href="#reference">Reference</a>
+    <a href="#changelog">Changelog</a>
+    <a href="#">SDKs</a>
+    <a href="#">Community</a>
+  </nav>
+  <div class="topbar-search" style="margin-left:auto">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    Search APIs&hellip;
+    <span class="topbar-kbd">&#8984;K</span>
+  </div>
+  <button class="ds-btn ds-btn-orange" style="margin-left:12px">Get API Key</button>
+</nav><section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="anim d1">
+      <div class="hero-eyebrow">developer.example.com/apis</div>
+      <h1>One hub.<br>Every [Company] <em>API.</em></h1>
+      <p class="hero-desc">Unified access to all [Company] product APIs &mdash; interactive reference docs, self-service credentials from platform.example.com, and auto-generated code samples in 5 languages.</p>
+      <div class="hero-actions">
+        <button class="ds-btn ds-btn-orange">Get Your API Key &rarr;</button>
+        <button class="ds-btn ds-btn-ghost">Browse the Catalog</button>
+      </div>
+      <div class="hero-stats">
+        <div><div class="hero-stat-num">9</div><div class="hero-stat-label">API surfaces</div></div>
+        <div><div class="hero-stat-num">500+</div><div class="hero-stat-label">Endpoints</div></div>
+        <div><div class="hero-stat-num">5</div><div class="hero-stat-label">Code languages</div></div>
+        <div><div class="hero-stat-num">OAS&nbsp;3.1</div><div class="hero-stat-label">Spec standard</div></div>
+      </div>
+    </div>
+    <div class="anim d2">
+      <div class="ds-code-panel">
+        <div class="ds-code-bar">
+          <div class="code-dot" style="background:#FF5F57"></div>
+          <div class="code-dot" style="background:#FEBC2E"></div>
+          <div class="code-dot" style="background:#28C840"></div>
+          <span class="ds-code-title">network_devices.py</span>
+        </div>
+        <div class="ds-code-body"><span class="c-comment"># Authenticate once &mdash; manage everything</span>
+<span class="c-kw">import</span> requests
+
+BASE  <span class="c-dim">=</span> <span class="c-str">"https://api.example.com/network/v1"</span>
+TOKEN <span class="c-dim">=</span> <span class="c-str">"key_live_&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;"</span>
+
+r <span class="c-dim">=</span> requests<span class="c-dim">.</span><span class="c-fn">get</span><span class="c-dim">(f"</span><span class="c-str">{BASE}</span><span class="c-dim">/devices", headers={</span>
+  <span class="c-str">"Authorization"</span><span class="c-dim">: f"Bearer </span><span class="c-num">{TOKEN}</span><span class="c-dim">"})</span>
+<span class="c-fn">print</span><span class="c-dim">(</span>r<span class="c-dim">.</span><span class="c-fn">json</span><span class="c-dim">())</span>
+<span class="c-comment"># {"devices":[...], "total": 103}</span></div>
+      </div>
+    </div>
+  </div>
+</section><div class="stats-bar">
+  <div class="stats-bar-inner">
+    <div class="stat-item"><div class="stat-num">NetMgr</div><div class="stat-label">68 endpoints &middot; OAS 3.1</div></div>
+    <div class="stat-item"><div class="stat-num">DeviceOS</div><div class="stat-label">347 endpoints &middot; v6 + v7</div></div>
+    <div class="stat-item"><div class="stat-num">ZTA</div><div class="stat-label">Zero Trust Access API</div></div>
+    <div class="stat-item"><div class="stat-num">Endpoint Protection</div><div class="stat-label">EDR &middot; NOAM + EU</div></div>
+    <div class="stat-item"><div class="stat-num">Account Portal</div><div class="stat-label">Tenant &amp; license mgmt</div></div>
+    <div class="stat-item"><div class="stat-num">+4 more</div><div class="stat-label">WirelessMgr &middot; SecCtr &middot; SMA &middot; Email</div></div>
+  </div>
+</div>
+<div class="main">
+<section id="catalog">
+  <div class="section-head anim d1">
+    <div><div class="section-eyebrow">API Catalog</div><div class="section-title">All [Company] APIs &mdash; one place</div></div>
+    <a href="#" class="section-link">View full catalog &rarr;</a>
+  </div>
+  <div class="catalog-filters anim d2">
+    <div class="ds-filter-chip active">All Products</div>
+    <div class="ds-filter-chip">Firewall</div>
+    <div class="ds-filter-chip">Endpoint</div>
+    <div class="ds-filter-chip">Zero Trust</div>
+    <div class="ds-filter-chip">Management</div>
+  </div>
+  <div class="api-grid anim d3"><div class="ds-card">
+  <div class="ds-card-header">
+    <div style="display:flex;align-items:center;gap:var(--ds-sp-3)">
+      <div class="api-card-icon">&#x1F6E1;</div>
+      <span class="ds-card-title">NetMgr API</span>
+    </div>
+    <span class="ds-chip ds-chip-success">GA</span>
+  </div>
+  <div class="ds-card-body">
+    <div class="api-card-desc">Network Manager &mdash; firewall policy management, tenant operations, and device lifecycle across your fleet.</div>
+    <div class="api-card-meta"><div class="api-meta-item"><div class="dot dot-green"></div>68 endpoints</div><div class="api-meta-item"><div class="dot "></div>OAS 3.1</div><div class="api-meta-item"><div class="dot "></div>v2.0</div></div>
+  </div>
+</div>
+<div class="ds-card">
+  <div class="ds-card-header">
+    <div style="display:flex;align-items:center;gap:var(--ds-sp-3)">
+      <div class="api-card-icon">&#x1F525;</div>
+      <span class="ds-card-title">DeviceOS API</span>
+    </div>
+    <span class="ds-chip ds-chip-success">GA</span>
+  </div>
+  <div class="ds-card-body">
+    <div class="api-card-desc">Direct device-level control &mdash; address objects, firewall rules, VPN config, and real-time diagnostics for v6 &amp; v7.</div>
+    <div class="api-card-meta"><div class="api-meta-item"><div class="dot dot-green"></div>347 endpoints</div><div class="api-meta-item"><div class="dot "></div>OAS 3.1</div><div class="api-meta-item"><div class="dot "></div>7.1</div></div>
+  </div>
+</div>
+<div class="ds-card">
+  <div class="ds-card-header">
+    <div style="display:flex;align-items:center;gap:var(--ds-sp-3)">
+      <div class="api-card-icon">&#x2601;</div>
+      <span class="ds-card-title">Zero Trust Access</span>
+    </div>
+    <span class="ds-chip ds-chip-success">GA</span>
+  </div>
+  <div class="ds-card-body">
+    <div class="api-card-desc">Zero Trust Network Access &mdash; manage users, devices, and policies for your hybrid workforce via REST or Terraform.</div>
+    <div class="api-card-meta"><div class="api-meta-item"><div class="dot dot-green"></div>ZTA v2</div><div class="api-meta-item"><div class="dot "></div>Terraform SDK</div><div class="api-meta-item"><div class="dot "></div>Python SDK</div></div>
+  </div>
+</div>
+<div class="ds-card">
+  <div class="ds-card-header">
+    <div style="display:flex;align-items:center;gap:var(--ds-sp-3)">
+      <div class="api-card-icon">&#x1F5A5;</div>
+      <span class="ds-card-title">Endpoint Protection</span>
+    </div>
+    <span class="ds-chip ds-chip-success">GA</span>
+  </div>
+  <div class="ds-card-body">
+    <div class="api-card-desc">Endpoint Detection &amp; Response &mdash; automate threat hunting, policy enforcement, and posture checks across NOAM and EU.</div>
+    <div class="api-card-meta"><div class="api-meta-item"><div class="dot dot-green"></div>27 categories</div><div class="api-meta-item"><div class="dot "></div>CC + EP MDR</div><div class="api-meta-item"><div class="dot "></div>NOAM &middot; EU</div></div>
+  </div>
+</div>
+<div class="ds-card">
+  <div class="ds-card-header">
+    <div style="display:flex;align-items:center;gap:var(--ds-sp-3)">
+      <div class="api-card-icon">&#x1F511;</div>
+      <span class="ds-card-title">Account Portal API</span>
+    </div>
+    <span class="ds-chip ds-chip-success">GA</span>
+  </div>
+  <div class="ds-card-body">
+    <div class="api-card-desc">Tenant and license management &mdash; register products, manage subscriptions, and automate MSP workflows across all tenants.</div>
+    <div class="api-card-meta"><div class="api-meta-item"><div class="dot dot-green"></div>6 categories</div><div class="api-meta-item"><div class="dot "></div>OAS 3.1</div><div class="api-meta-item"><div class="dot "></div>MSP-ready</div></div>
+  </div>
+</div>
+<div class="ds-card">
+  <div class="ds-card-header">
+    <div style="display:flex;align-items:center;gap:var(--ds-sp-3)">
+      <div class="api-card-icon">&#x1F4E1;</div>
+      <span class="ds-card-title">WirelessMgr API</span>
+    </div>
+    <span class="ds-chip ds-chip-warning">Beta</span>
+  </div>
+  <div class="ds-card-body">
+    <div class="api-card-desc">Wireless Manager &mdash; access point provisioning, SSID management, RF analytics, and multi-site wireless policy automation.</div>
+    <div class="api-card-meta"><div class="api-meta-item"><div class="dot dot-yellow"></div>Coming Q3 2026</div><div class="api-meta-item"><div class="dot "></div>Early access</div></div>
+  </div>
+</div>
+<div class="ds-card">
+  <div class="ds-card-header">
+    <div style="display:flex;align-items:center;gap:var(--ds-sp-3)">
+      <div class="api-card-icon">&#x1F3E2;</div>
+      <span class="ds-card-title">Remote Access GW API</span>
+    </div>
+    <span class="ds-chip ds-chip-success">GA</span>
+  </div>
+  <div class="ds-card-body">
+    <div class="api-card-desc">Secure Remote Access &mdash; session management, user provisioning, and policy configuration without device-local access.</div>
+    <div class="api-card-meta"><div class="api-meta-item"><div class="dot dot-green"></div>OAS 3.1</div><div class="api-meta-item"><div class="dot "></div>v12+</div></div>
+  </div>
+</div>
+<div class="ds-card">
+  <div class="ds-card-header">
+    <div style="display:flex;align-items:center;gap:var(--ds-sp-3)">
+      <div class="api-card-icon">&#x1F4E7;</div>
+      <span class="ds-card-title">Email Security API</span>
+    </div>
+    <span class="ds-chip ds-chip-success">GA</span>
+  </div>
+  <div class="ds-card-body">
+    <div class="api-card-desc">Email threat protection &mdash; manage allow/block lists, quarantine, anti-spam policies, and threat analytics at scale.</div>
+    <div class="api-card-meta"><div class="api-meta-item"><div class="dot dot-green"></div>OAS 3.1</div><div class="api-meta-item"><div class="dot "></div>Hosted + on-prem</div></div>
+  </div>
+</div>
+<div class="ds-card">
+  <div class="ds-card-header">
+    <div style="display:flex;align-items:center;gap:var(--ds-sp-3)">
+      <div class="api-card-icon">&#x2699;</div>
+      <span class="ds-card-title">SecCtr API</span>
+    </div>
+    <span class="ds-chip ds-chip-orange">Preview</span>
+  </div>
+  <div class="ds-card-body">
+    <div class="api-card-desc">Security Center &mdash; multi-product visibility, analytics aggregation, and cross-platform policy orchestration.</div>
+    <div class="api-card-meta"><div class="api-meta-item"><div class="dot dot-orange"></div>Developer preview</div><div class="api-meta-item"><div class="dot "></div>OAS 3.1</div></div>
+  </div>
+</div></div>
+</section>
+<div class="section-divider"></div>
+<section id="start">
+  <div class="section-head anim d1">
+    <div><div class="section-eyebrow">Quick Start</div><div class="section-title">From zero to first API call</div></div>
+    <div style="display:flex;gap:8px">
+      <div class="ds-filter-chip active">MSP Admin</div>
+      <div class="ds-filter-chip">Enterprise IT</div>
+      <div class="ds-filter-chip">SIEM / PSA Integrator</div>
+    </div>
+  </div>
+  <div class="gs-wrap anim d2">
+    <div class="gs-tabs"><div class="gs-tab active">MSP Admin</div><div class="gs-tab">Enterprise IT</div><div class="gs-tab">SIEM / PSA Integrator</div></div>
+    <div class="gs-body">
+      <div class="gs-steps">
+        <div class="gs-step"><div class="gs-step-num done">&#x2713;</div><div><div class="gs-step-title">Sign in to the Unified Console</div><div class="gs-step-desc">Go to <strong style="color:var(--ds-brand-orange)">platform.example.com</strong> &mdash; your single entry point for NetMgr, ZTA, EP, WirelessMgr, and all sub-apps.</div></div></div>
+        <div class="gs-step"><div class="gs-step-num">2</div><div><div class="gs-step-title">Generate an API Key</div><div class="gs-step-desc">Navigate to <strong>Settings &rarr; Developer &rarr; API Keys</strong>. Select product scope, set token lifetime, copy your key. No support ticket needed.</div><a href="#" class="gs-step-link">Open API Key settings &rarr;</a></div></div>
+        <div class="gs-step"><div class="gs-step-num">3</div><div><div class="gs-step-title">Make your first request</div><div class="gs-step-desc">Swap in your API key, run the sample on the right, and get a response in under 60 seconds.</div></div></div>
+        <div class="gs-step"><div class="gs-step-num">4</div><div><div class="gs-step-title">Explore the full reference</div><div class="gs-step-desc">Every endpoint documented with parameters, response schemas, and runnable examples.</div><a href="#reference" class="gs-step-link">Jump to NetMgr reference &rarr;</a></div></div>
+      </div>
+      <div class="gs-code-panel">
+        <div class="gs-code-label">Sample &mdash; List NetMgr Devices</div>
+        <div class="ds-code-block"><span class="c-kw">curl</span> <span class="c-dim">-X GET \</span>
+  <span class="c-str">https://api.example.com/network/v1/devices</span> <span class="c-dim">\</span>
+  <span class="c-dim">-H</span> <span class="c-str">"Authorization: Bearer YOUR_KEY"</span>
+
+<span class="c-comment"># 200 OK</span>
+<span class="c-dim">{</span>
+  <span class="c-str">"devices"</span><span class="c-dim">: [{</span>
+    <span class="c-str">"id"</span><span class="c-dim">:</span>     <span class="c-str">"fw-2cb8eddb39a0"</span><span class="c-dim">,</span>
+    <span class="c-str">"name"</span><span class="c-dim">:</span>   <span class="c-str">"Fw_9073"</span><span class="c-dim">,</span>
+    <span class="c-str">"status"</span><span class="c-dim">:</span> <span class="c-str">"online"</span>
+  <span class="c-dim">}],</span>
+  <span class="c-str">"total"</span><span class="c-dim">:</span> <span class="c-num">103</span>
+<span class="c-dim">}</span></div>
+        <div style="margin-top:var(--ds-sp-5)"><div class="gs-code-label" style="margin-bottom:6px">Response time</div><div style="font-family:'Nunito Sans',sans-serif;font-size:13px;font-weight:700;color:var(--ds-brand-green)">&#x2713; 187ms</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="section-divider"></div>
+<section id="reference">
+  <div class="section-head anim d1">
+    <div><div class="section-eyebrow">Interactive Reference</div><div class="section-title">NetMgr API &mdash; searchable, navigable, code-ready</div></div>
+    <a href="#" class="section-link">Full NetMgr reference &rarr;</a>
+  </div>
+  <div class="ref-wrap anim d2">
+    <div class="ref-sidebar">
+      <div class="ref-sidebar-header"><div class="ds-search-input"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg> Filter endpoints&hellip;</div></div>
+      <div class="ref-group"><div class="ref-group-title">Devices</div>
+        <div class="ref-item active"><span class="ref-method m-get">GET</span><span class="ref-label">/devices</span></div>
+        <div class="ref-item"><span class="ref-method m-get">GET</span><span class="ref-label">/devices/{id}</span></div>
+        <div class="ref-item"><span class="ref-method m-post">POST</span><span class="ref-label">/devices</span></div>
+        <div class="ref-item"><span class="ref-method m-del">DEL</span><span class="ref-label">/devices/{id}</span></div>
+      </div>
+      <div class="ref-group"><div class="ref-group-title">Policies</div>
+        <div class="ref-item"><span class="ref-method m-get">GET</span><span class="ref-label">/policies</span></div>
+        <div class="ref-item"><span class="ref-method m-post">POST</span><span class="ref-label">/policies/commit</span></div>
+      </div>
+      <div class="ref-group"><div class="ref-group-title">Tenants</div>
+        <div class="ref-item"><span class="ref-method m-get">GET</span><span class="ref-label">/tenants</span></div>
+        <div class="ref-item"><span class="ref-method m-post">POST</span><span class="ref-label">/tenants</span></div>
+      </div>
+      <div class="ref-group"><div class="ref-group-title">Alerts</div>
+        <div class="ref-item"><span class="ref-method m-get">GET</span><span class="ref-label">/alerts</span></div>
+        <div class="ref-item"><span class="ref-method m-post">POST</span><span class="ref-label">/alerts/ack</span></div>
+      </div>
+    </div>
+    <div class="ref-main">
+      <div class="ref-ep-header">
+        <span class="ref-method m-get" style="font-size:12px;padding:4px 10px">GET</span>
+        <span class="ref-ep-path">/network/v1/<em>devices</em></span>
+        <span class="ds-chip ds-chip-success" style="margin-left:auto">Stable</span>
+      </div>
+      <div class="ref-desc">Returns a paginated list of all firewall devices registered to the authenticated tenant. Supports filtering by status, model family, and firmware version.</div>
+      <div class="ref-label-sm">Query Parameters</div>
+      <table class="ds-table">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td class="p-name">tenant_id</td><td class="p-type">string</td><td class="p-opt">Optional</td><td class="p-desc">Filter to a specific tenant. Omit to return devices across all tenants in the API key scope.</td></tr>
+          <tr><td class="p-name">status</td><td class="p-type">enum</td><td class="p-opt">Optional</td><td class="p-desc">Filter by: <code>online</code>, <code>offline</code>, <code>degraded</code>. Defaults to all statuses.</td></tr>
+          <tr><td class="p-name">limit</td><td class="p-type">integer</td><td class="p-opt">Optional</td><td class="p-desc">Results per page. Min: 1, Max: 200. Default: 50.</td></tr>
+          <tr><td class="p-name">page_token</td><td class="p-type">string</td><td class="p-opt">Optional</td><td class="p-desc">Cursor from previous response. Use <code>next_page_token</code> from prior call.</td></tr>
+        </tbody>
+      </table>
+      <div class="ref-label-sm">Code Sample</div>
+      <div class="snippet-tabs"><div class="snippet-tab active">cURL</div><div class="snippet-tab">Python</div><div class="snippet-tab">JavaScript</div><div class="snippet-tab">PowerShell</div><div class="snippet-tab">Go</div></div>
+      <div class="snippet-code"><span class="c-kw">curl</span> <span class="c-dim">-G</span> <span class="c-str">https://api.example.com/network/v1/devices</span> <span class="c-dim">\</span>
+  <span class="c-dim">-H</span> <span class="c-str">"Authorization: Bearer {YOUR_API_KEY}"</span> <span class="c-dim">\</span>
+  <span class="c-dim">-d</span> <span class="c-str">"status=online"</span></div>
+    </div>
+  </div>
+</section>
+<div class="section-divider"></div>
+<section id="changelog">
+  <div class="section-head anim d1">
+    <div><div class="section-eyebrow">Auto-Generated Changelog</div><div class="section-title">What&rsquo;s New &mdash; Last 90 Days</div></div>
+    <a href="#" class="section-link">Full changelog &rarr;</a>
+  </div>
+  <div class="cl-list anim d2"><div class="cl-entry">
+  <div class="cl-meta"><div class="cl-date">Apr 8, 2026</div><div class="cl-product">NetMgr</div><span class="ds-chip ds-chip-success">New Endpoints</span></div>
+  <div><div class="cl-title">Bulk device tag assignment &mdash; 3 new endpoints</div><div class="cl-desc">Added <code>POST /devices/tags/bulk</code>, <code>DELETE /devices/tags/bulk</code>, and <code>GET /devices/tags</code>. Supports tagging up to 500 devices in a single request.</div></div>
+</div><div class="cl-entry breaking">
+  <div class="cl-meta"><div class="cl-date">Mar 15, 2026</div><div class="cl-product">DeviceOS</div><span class="ds-chip ds-chip-error">Breaking Change</span></div>
+  <div><div class="cl-title">Address object commit behavior changed &mdash; migration required</div><div class="cl-desc"><code>POST /address-objects</code> now requires <code>&quot;commit&quot;: true</code> to persist changes. Requests without this field return <code>200 OK</code> but changes are not saved. <strong style='color:var(--ds-brand-red)'>Update your integration before April 30, 2026.</strong></div></div>
+</div><div class="cl-entry">
+  <div class="cl-meta"><div class="cl-date">Mar 1, 2026</div><div class="cl-product">ZTA</div><span class="ds-chip ds-chip-default">Updated</span></div>
+  <div><div class="cl-title">User object now includes isDeleted field on all responses</div><div class="cl-desc"><code>isDeleted</code> now consistently returned on all user objects in <code>GET /api/v2/users</code>. Previously omitted for active users. Passive addition &mdash; no behavioral change.</div></div>
+</div><div class="cl-entry">
+  <div class="cl-meta"><div class="cl-date">Feb 14, 2026</div><div class="cl-product">ZTA</div><span class="ds-chip ds-chip-default">Deprecated</span></div>
+  <div><div class="cl-title">GET /api/v1/users &mdash; sunset June 1, 2026</div><div class="cl-desc">Migrate to <code>GET /api/v2/users</code> which includes full pagination, additional filters, and the <code>isDeleted</code> field. v2 is available today.</div></div>
+</div><div class="cl-entry">
+  <div class="cl-meta"><div class="cl-date">Jan 22, 2026</div><div class="cl-product">Endpoint Protection</div><span class="ds-chip ds-chip-success">New Endpoints</span></div>
+  <div><div class="cl-title">EP MDR EU &mdash; now at full API parity with NOAM</div><div class="cl-desc">All 27 API categories now available in the EU region. EU deployments now use the same canonical spec as NOAM with region-specific routing at the gateway layer.</div></div>
+</div></div>
+</section>
+</div>
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">PLACE<span>HOLDER</span></div>
+      <div class="footer-desc">[Company] Developer Hub &mdash; unified API access for partners, MSPs, and enterprise integrators.</div>
+      <div class="footer-status"><div class="status-dot"></div>All systems operational</div>
+    </div>
+    <div class="footer-col"><div class="footer-col-title">APIs</div><ul><li><a href="#">NetMgr API</a></li><li><a href="#">DeviceOS API</a></li><li><a href="#">Zero Trust Access</a></li><li><a href="#">Endpoint Protection</a></li><li><a href="#">Account Portal API</a></li></ul></div>
+    <div class="footer-col"><div class="footer-col-title">Resources</div><ul><li><a href="#">Quick Start Guide</a></li><li><a href="#">Authentication</a></li><li><a href="#">Error Reference</a></li><li><a href="#">Changelog</a></li><li><a href="#">SDKs &amp; Tools</a></li></ul></div>
+    <div class="footer-col"><div class="footer-col-title">Support</div><ul><li><a href="#">API Status</a></li><li><a href="#">Community Forum</a></li><li><a href="#">Partner Portal</a></li><li><a href="#">Contact Sales</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">&copy; 2026 [Company] Inc. All rights reserved.</div>
+    <div class="footer-links"><a href="#">Privacy Policy</a><a href="#">Terms of Use</a></div>
+  </div>
+</footer></body></html>
