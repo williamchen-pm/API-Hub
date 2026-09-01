@@ -2,7 +2,7 @@
 
 ### ▶ [View the live prototype](https://williamchen-pm.github.io/API-Hub/)
 
-A working prototype for a unified developer portal, designed to consolidate fragmented API documentation across multiple product lines into a single reference partners can actually navigate.
+A working prototype (north star vision) for a unified developer portal, designed to consolidate fragmented API documentation across multiple product lines into a single reference partners can actually navigate.
 
 ---
 
